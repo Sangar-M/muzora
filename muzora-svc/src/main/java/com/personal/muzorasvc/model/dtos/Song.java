@@ -16,4 +16,5 @@ public class Song {
     private Integer duration; // Duration in seconds
     private String coverImageUrl;
     private String lyrics;
+    private String audioUrl; // URL to the audio file
 }

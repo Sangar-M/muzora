@@ -13,23 +13,25 @@ public class SongServiceImpl implements SongService {
         return List.of(
                 new Song(
                         1L,
-                        "Midnight City",
-                        "M83",
-                        "Hurry Up, We're Dreaming",
-                        "Electronic",
-                        244,
-                        "https://example.com/midnight.jpg",
-                        null
+                        "Unakke Nizhalaanen",
+                        "Sushin Shyam",
+                        "Scene",
+                        "Romantic",
+                        161,
+                        "/images/sample.png",
+                        null,
+                        "/audio/sample.mp3"
                 ),
                 new Song(
                         2L,
-                        "Blinding Lights",
-                        "The Weeknd",
-                        "After Hours",
-                        "Pop",
-                        200,
-                        "https://example.com/blinding.jpg",
-                        null
+                        "Jaalakaari",
+                        "Sai Abhyankar",
+                        "Balti",
+                        "Romantic",
+                        247,
+                        "/images/sample2.png",
+                        null,
+                        "/audio/sample2.mp3"
                 ),
                 new Song(
                         3L,
@@ -39,7 +41,8 @@ public class SongServiceImpl implements SongService {
                         "Electronic",
                         237,
                         "https://example.com/sunset.jpg",
-                        null
+                        null,
+                        "/audio/sample.mp3"
                 )
         );
     }
