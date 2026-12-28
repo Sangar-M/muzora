@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Player } from './player';
 
-describe('Player', () => {
+describe('Playerservice', () => {
   let component: Player;
   let fixture: ComponentFixture<Player>;
 

@@ -1,1 +1,38 @@
-<p>player works!</p>
+<!-- BOTTOM PLAYER -->
+<footer class="music-player">
+
+  <div class="current-song">
+    @if (playerService.currentSong(); as song) {
+    <img class="mini-cover" [src]="song.coverImageUrl" [alt]="song.title + ' cover'"/>
+    <div>
+      <h4>{{ song.title }}</h4>
+      <p>{{ song.artist }}</p>
+    </div>
+    }
+  </div>
+
+  <div class="player-controls">
+    <div class="control-buttons">
+      <button>⇄</button>
+      <button class="previous-button" (click)="playerService.playPrevious()">◀</button>
+      <button class="play-button" (click)="playerService.togglePlayPause()" [disabled]="!playerService.currentSong()">{{playerService.isPlaying() ? '⏸' : '▶'}}</button>
+      <button class="next-button" (click)="playerService.playNext()">▶</button>
+      <button>↻</button>
+    </div>
+
+    <div class="progress-bar">
+      <span>{{formatTime(playerService.currentTime())}}</span>
+      <input type="range"
+             min="0"
+             [max]="playerService.currentSong()?.duration || 0"
+             [value]="playerService.currentTime()"
+             (input)="onSeek($event)" />
+      <span>{{formatTime(playerService.currentSong()?.duration || 0)}}</span>
+    </div>
+  </div>
+
+  <div class="volume-control">
+    ♫ &nbsp; ◖
+  </div>
+
+</footer>

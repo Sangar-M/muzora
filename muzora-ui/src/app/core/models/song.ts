@@ -6,5 +6,6 @@ export interface Song {
   genre: string;
   duration: number;
   coverImageUrl: string;
+  audioUrl: string;
   lyrics: string | null;
 }

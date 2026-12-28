@@ -97,10 +97,8 @@
 
       <div class="song-grid">
         @for (song of songs(); track song.id) {
-        <div class="song-card">
-          <div class="cover cover-one">
-            <span>{{ song.id }}</span>
-          </div>
+        <div class="song-card" (click)="playSong(song)">
+          <img class="song-cover" [src]="song.coverImageUrl" [alt]="song.title + ' cover'" />
           <h3>{{ song.title }}</h3>
           <p>{{ song.artist }}</p>
         </div>
@@ -113,35 +111,7 @@
 
 
   <!-- BOTTOM PLAYER -->
-  <footer class="music-player">
-
-    <div class="current-song">
-      <div class="mini-cover"></div>
-
-      <div>
-        <h4>Select a song</h4>
-        <p>Nothing playing</p>
-      </div>
-    </div>
-
-    <div class="player-controls">
-      <div class="control-buttons">
-        <button>⇄</button>
-        <button>◀</button>
-        <button class="play-button">▶</button>
-        <button>▶</button>
-        <button>↻</button>
-      </div>
-
-      <div class="progress-bar">
-        <span></span>
-      </div>
-    </div>
-
-    <div class="volume-control">
-      ♫ &nbsp; ◖
-    </div>
-
-  </footer>
+  <!--player component has it -->
+  <app-player></app-player>
 
 </div>
