@@ -1,1 +1,30 @@
-<p>sidebar works!</p>
+<aside class="sidebar">
+
+  <div class="brand">
+    <h1>MUZORA<span>.</span></h1>
+    <p>FEEL THE MUZIC</p>
+  </div>
+
+  <nav class="navigation">
+    <p class="menu-heading">MENU</p>
+
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">⌂ Home</a>
+    <a routerLink="/search" routerLinkActive="active">⌕ Search</a>
+    <a routerLink="/browse" routerLinkActive="active">▤ Browse</a>
+    <a routerLink="/library" routerLinkActive="active">♡ Your Library</a>
+
+    <p class="menu-heading">YOUR COLLECTION</p>
+
+    <a>☆ Playlists</a>
+    <a>♫ Liked Songs</a>
+  </nav>
+
+  <div class="sidebar-profile">
+    <div class="avatar">M</div>
+    <div>
+      <h4>Music Lover</h4>
+      <p>Free Account</p>
+    </div>
+  </div>
+
+</aside>

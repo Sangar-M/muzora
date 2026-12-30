@@ -1,0 +1,24 @@
+* {
+  box-sizing: border-box;
+}
+
+.app-container {
+  min-height: 100vh;
+  background: #07131c;
+  color: #eaf4f5;
+  font-family: Arial, sans-serif;
+}
+
+.main-content {
+  margin-left: 230px;
+  padding: 25px 35px 125px;
+}
+
+@media (max-width: 650px) {
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px 15px 120px;
+  }
+
+}

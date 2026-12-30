@@ -13,90 +13,6 @@
 }
 
 
-/* SIDEBAR */
-
-.sidebar {
-  width: 230px;
-  height: calc(100vh - 90px);
-  position: fixed;
-  top: 0;
-  left: 0;
-  background: #091722;
-  border-right: 1px solid #1d3542;
-  padding: 30px 20px;
-}
-
-.brand h1 {
-  font-size: 29px;
-  margin: 0;
-  letter-spacing: 2px;
-}
-
-.brand h1 span {
-  color: #ff4655;
-}
-
-.brand p {
-  color: #08b8b0;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-.navigation {
-  margin-top: 55px;
-}
-
-.menu-heading {
-  color: #718995;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin: 25px 0 15px;
-}
-
-.navigation a {
-  display: block;
-  padding: 14px;
-  margin-bottom: 7px;
-  border-radius: 8px;
-  color: #a9bdc6;
-  cursor: pointer;
-}
-
-.navigation a:hover,
-.navigation a.active {
-  background: #087e84;
-  color: white;
-}
-
-.sidebar-profile {
-  position: absolute;
-  bottom: 25px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.avatar {
-  width: 38px;
-  height: 38px;
-  background: #ff4655;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.sidebar-profile h4,
-.sidebar-profile p {
-  margin: 3px 0;
-  font-size: 12px;
-}
-
-.sidebar-profile p {
-  color: #8da4ae;
-}
-
-
 /* MAIN CONTENT */
 
 .main-content {
@@ -218,85 +134,30 @@
   cursor: pointer;
 }
 
-
-/* SONG CARDS */
+/* SONG GRID */
 
 .song-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
-.song-card {
-  background: #10212d;
-  padding: 13px;
-  border-radius: 13px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.song-card:hover {
-  transform: translateY(-5px);
-  border: 1px solid #08b8b0;
-}
-
-.cover {
-  height: 170px;
-  border-radius: 9px;
-  display: flex;
-  align-items: end;
-  padding: 15px;
-  font-size: 35px;
-  font-weight: bold;
-}
-
-.cover-one {
-  background: linear-gradient(135deg, #087e84, #102633, #ff4655);
-}
-
-.cover-two {
-  background: linear-gradient(135deg, #ff4655, #5d173e, #07131c);
-}
-
-.cover-three {
-  background: linear-gradient(135deg, #08b8b0, #174e69, #07131c);
-}
-
-.cover-four {
-  background: linear-gradient(135deg, #7d345c, #ff4655, #142532);
-}
-
-.song-cover {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 9px;
-  display: block;
-}
-
-.song-card h3 {
-  font-size: 15px;
-  margin: 13px 0 5px;
-}
-
-.song-card p {
-  color: #8da4ae;
-  font-size: 13px;
-  margin: 0;
-}
 /* RESPONSIVE */
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
+  .song-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
   .song-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 650px) {
-  .sidebar {
-    display: none;
-  }
-
   .main-content {
     margin-left: 0;
     padding: 20px 15px 120px;
@@ -304,21 +165,10 @@
 
   .song-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cover {
-    height: 130px;
+    gap: 12px;
   }
 
   .search-box {
     width: 75%;
   }
-//
-//   .player-controls {
-//     width: 60%;
-//   }
-//
-//   .volume-control {
-//     display: none;
-//   }
 }

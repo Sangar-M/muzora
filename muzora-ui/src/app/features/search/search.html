@@ -1,0 +1,37 @@
+
+<div class="search-page">
+
+  <div class="page-heading">
+    <p class="eyebrow">FIND YOUR SOUND</p>
+    <h1>Search Music</h1>
+    <p>Discover songs, artists and albums.</p>
+  </div>
+
+  <div class="search-input">
+    <span>⌕</span>
+    <input type="text" placeholder="What do you want to listen to?" (input)="updateSearch($event)"/>
+  </div>
+
+  @if (searchTerm().trim()) {
+  <section class="results-section">
+    <h2>Search Results</h2>
+    @if (filteredSongs().length > 0) {
+    <div class="song-grid">
+      @for (song of filteredSongs(); track song.id) {
+      <app-song-card [song]="song" (selected)="playSong($event)"></app-song-card>
+      }
+    </div>
+    } @else {
+    <div class="empty-state">
+      <h3>No songs found</h3>
+      <p>Try searching with another song, artist or album.</p>
+    </div>
+    }
+  </section>
+  } @else {
+  <div class="empty-state">
+    <h3>Start exploring</h3>
+    <p>Enter a song, artist or album to find your music.</p>
+  </div>
+  }
+</div>

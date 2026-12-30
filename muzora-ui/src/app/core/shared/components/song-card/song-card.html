@@ -1,0 +1,6 @@
+<div class="song-card" (click)="onSelect()">
+  <img [src]="song.coverImageUrl" [alt]="song.title + ' cover'"/>
+  <h3>{{ song.title }}</h3>
+  <p>{{ song.artist }}</p>
+  <small>{{ song.album }} · {{ song.genre }}</small>
+</div>

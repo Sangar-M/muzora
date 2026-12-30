@@ -1,39 +1,6 @@
 
 <div class="app-container">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-
-    <div class="brand">
-      <h1>MUZORA<span>.</span></h1>
-      <p>FEEL THE MUZIC</p>
-    </div>
-
-    <nav class="navigation">
-      <p class="menu-heading">MENU</p>
-
-      <a class="active">⌂ Home</a>
-      <a>⌕ Search</a>
-      <a>▤ Browse</a>
-      <a>♡ Your Library</a>
-
-      <p class="menu-heading">YOUR COLLECTION</p>
-
-      <a>☆ Playlists</a>
-      <a>♫ Liked Songs</a>
-    </nav>
-
-    <div class="sidebar-profile">
-      <div class="avatar">M</div>
-      <div>
-        <h4>Music Lover</h4>
-        <p>Free Account</p>
-      </div>
-    </div>
-
-  </aside>
-
-
   <!-- MAIN CONTENT -->
   <main class="main-content">
 
@@ -42,10 +9,7 @@
 
       <div class="search-box">
         <span>⌕</span>
-        <input
-          type="text"
-          placeholder="Search songs, artists, albums..."
-        />
+        <input type="text" placeholder="Search songs, artists, albums..." (focus)="navigateToSearch()" />
       </div>
 
       <div class="profile">
@@ -97,21 +61,12 @@
 
       <div class="song-grid">
         @for (song of songs(); track song.id) {
-        <div class="song-card" (click)="playSong(song)">
-          <img class="song-cover" [src]="song.coverImageUrl" [alt]="song.title + ' cover'" />
-          <h3>{{ song.title }}</h3>
-          <p>{{ song.artist }}</p>
-        </div>
+        <app-song-card [song]="song" (selected)="playSong($event)"></app-song-card>
         }
       </div>
 
     </section>
 
   </main>
-
-
-  <!-- BOTTOM PLAYER -->
-  <!--player component has it -->
-  <app-player></app-player>
 
 </div>
