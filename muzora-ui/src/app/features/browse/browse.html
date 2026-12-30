@@ -1,1 +1,60 @@
-<p>browse works!</p>
+
+<div class="browse-page">
+
+  <div class="page-heading">
+    <p class="eyebrow">EXPLORE YOUR SOUND</p>
+    <h1>Browse Music</h1>
+    <p>Find something that matches your mood.</p>
+  </div>
+
+  <section class="genre-section">
+
+    <h2>Explore by Genre</h2>
+
+    <div class="genre-filters">
+      @for (genre of genres(); track genre) {
+      <button
+        [class.active]="selectedGenre() === genre"
+        (click)="selectGenre(genre)">
+        {{ genre }}
+      </button>
+      }
+    </div>
+
+  </section>
+
+  <section class="songs-section">
+
+    <div class="section-heading">
+      <h2>
+        {{ selectedGenre() === 'All'
+        ? 'All Tracks'
+        : selectedGenre() + ' Tracks' }}
+      </h2>
+    </div>
+
+    @if (filteredSongs().length > 0) {
+
+    <div class="song-grid">
+
+      @for (song of filteredSongs(); track song.id) {
+      <app-song-card
+        [song]="song"
+        (selected)="playSong($event)">
+      </app-song-card>
+      }
+
+    </div>
+
+    } @else {
+
+    <div class="empty-state">
+      <h3>No songs available</h3>
+      <p>There are no tracks in this genre yet.</p>
+    </div>
+
+    }
+
+  </section>
+
+</div>
